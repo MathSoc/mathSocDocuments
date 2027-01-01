@@ -1,4 +1,4 @@
-#import "formatting.typ": mathSocPink
+#let mathSocPink = rgb(198, 0, 120)
 
 #let project(
   title: "",
