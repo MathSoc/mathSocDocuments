@@ -1,9 +1,20 @@
 #let mathSocPink = rgb(198, 0, 120)
 
+// Header changes each section
+#let header-style(header: "", authors: "") = [
+  #grid(
+    columns: (1fr, 1fr),
+    row-gutter: 0%,
+    inset: 0pt,
+    [#header], align(right)[#authors],
+  )
+  #v(-0.5em)
+  #line(length: 100%, stroke: 1pt + black)
+]
+
 #let project(
   title: "",
   authors: "",
-  header-footer-enable: 1,
   header: (),
   body,
 ) = {
@@ -17,30 +28,15 @@
     paper: "us-letter",
     margin: 1in,
 
-    // Header enabled only after header-footer-enable pages
-    header: context {
-      if counter(page).get().at(0) > header-footer-enable [
-        #grid(
-          columns: (1fr, 1fr),
-          row-gutter: 0%,
-          inset: 0pt,
-          [#header], align(right)[#authors],
-        )
-        #v(-0.5em)
-        #line(length: 100%, stroke: 1pt + black)
-      ]
-    },
+    header: header-style(header: header, authors: authors),
 
-    // Footer enabled only after header-footer-enable pages
+    // Footer holds the page numbers
     footer: context {
-      if counter(page).get().at(0) > header-footer-enable [
-        #h(1fr)
-        #counter(page).display(
-          "1",
-          both: false,
-        )
-        #h(1fr)
-      ]
+      h(1fr)
+      counter(page).display(
+        "1",
+        both: false,
+      )
     },
   )
 

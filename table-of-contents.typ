@@ -1,4 +1,4 @@
-#let table-of-contents(target-label: heading) = {
+#let table-of-contents(target-label: heading, title: "Contents") = {
   // Bold Top-Level Section Headers and show no dots.
   show outline.entry.where(level: 1): it => link(
     it.element.location(),
@@ -25,16 +25,15 @@
       it.prefix(),
       [
         #it.body()
-        #box(width: 1fr, repeat([.], gap: 0.15em))
+        #box(width: 1fr, [])
         #box(width: 1.5in)[#align(right)[#it.page()]]
       ],
     ),
   )
 
   outline(
-    indent: 2em,
+    indent: 1em,
     target: target-label,
+    title: title,
   )
-
-  pagebreak()
 }

@@ -3,22 +3,41 @@
 #show: project.with(
   title: "MathSoc",
   authors: "The Mathematics Society",
-  header-footer-enable: 1,
   header: [Governing Documents],
 )
 
-#import "./cover-page.typ": cover-page;
+#import "./cover-page.typ": *;
 #cover-page(title: "Governing Documents");
 
-#import "./table-of-contents.typ": table-of-contents; #table-of-contents(
+// Set up Table of Contents for each major section
+#import "./table-of-contents.typ": table-of-contents;
+
+#text(size: 16pt)[*Table of Contents*]
+
+#table-of-contents(
   target-label: <bylaw>,
+  title: "Bylaws",
 )
 
-// Major Headers additionally come with a heading prefix
-#show heading.where(level: 1): set heading(
-  numbering: (..nums) => [Article #numbering("1.1", ..nums). #h(1em) ],
+#table-of-contents(
+  target-label: <procedure>,
+  title: "Board Procedures",
 )
 
-#show heading.where(level: 1): set heading(
-  numbering: (..nums) => [Appendix #numbering("A.A", ..nums). #h(1em)],
+#table-of-contents(
+  target-label: <policy>,
+  title: "Council Policies",
 )
+
+#table-of-contents(
+  target-label: <manual>,
+  title: "Executive Handbook",
+)
+
+#pagebreak()
+
+#section-cover-page(title: "Executive Handbook")
+#set page(header: header-style(
+  header: "Executive Handbook",
+  authors: "The Mathematics Society",
+))
