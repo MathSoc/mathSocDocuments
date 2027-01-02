@@ -1,13 +1,11 @@
 #import "./template.typ": *;
-#import "./formatting.typ": *;
 #show: project.with(
   title: "MathSoc",
   authors: "The Mathematics Society",
   header: [Governing Documents],
 )
 
-#import "./cover-page.typ": *;
-#cover-page(title: "Governing Documents");
+#import "./cover-page.typ": *; #cover-page(title: "Governing Documents");
 
 // Set up Table of Contents for each major section
 #import "./table-of-contents.typ": table-of-contents;
@@ -34,10 +32,23 @@
   title: "Executive Handbook",
 )
 
+#table-of-contents(
+  target-label: <appendix>,
+  title: "Appendices",
+)
+
 #pagebreak()
 
+
+
+// Executive Handbook Section
 #section-cover-page(title: "Executive Handbook")
-#set page(header: header-style(
-  header: "Executive Handbook",
-  authors: "The Mathematics Society",
-))
+
+#set page(
+  header: header-styler(
+    name: "Executive Handbook",
+  ),
+)
+
+// President Subsection Heading Update
+#show heading.where(level: 1): heading-styler(name: "President")

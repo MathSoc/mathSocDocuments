@@ -1,16 +1,32 @@
 #let mathSocPink = rgb(198, 0, 120)
 
-// Header changes each section
-#let header-style(header: "", authors: "") = [
+// Reusable Header Style, shows header title & author
+// Used to change header style between sections.
+#let header-styler(name: "", authors: "The Mathematics Society") = [
   #grid(
     columns: (1fr, 1fr),
     row-gutter: 0%,
     inset: 0pt,
-    [#header], align(right)[#authors],
+    [#name], align(right)[#authors],
   )
   #v(-0.5em)
   #line(length: 100%, stroke: 1pt + black)
 ]
+
+// Reusable Heading Style maker
+// Used to change heading prefix between sections.
+#let heading-styler(name: "") = it => block(
+  text(
+    weight: "bold",
+    [#name]
+      + [ ]
+      + counter(heading).display(it.numbering)
+      + [.]
+      + h(1em)
+      + it.body,
+  ),
+)
+
 
 #let project(
   title: "",
@@ -40,11 +56,7 @@
     },
   )
 
-  // Headings are numbered and the title is spaced
-  show heading: set block(below: 1em, above: 2em)
-  set heading(
-    numbering: (..nums) => [#numbering("1.1", ..nums). #h(1em) ],
-  )
+  set heading(numbering: "1.1")
 
   // Text settings
   set text(
