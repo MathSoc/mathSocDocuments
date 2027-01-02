@@ -18,15 +18,9 @@
 #let heading-styler(name: "") = it => block(
   text(
     weight: "bold",
-    [#name]
-      + [ ]
-      + counter(heading).display(it.numbering)
-      + [.]
-      + h(1em)
-      + it.body,
+    [#name ] + counter(heading).display(it.numbering) + [.] + h(1em) + it.body,
   ),
 )
-
 
 #let project(
   title: "",
@@ -43,16 +37,12 @@
   set page(
     paper: "us-letter",
     margin: 1in,
-
     header: header-styler(name: header, authors: authors),
 
     // Footer holds the page numbers
     footer: context {
       h(1fr)
-      counter(page).display(
-        "1",
-        both: false,
-      )
+      counter(page).display("1", both: false)
     },
   )
 
@@ -66,21 +56,14 @@
 
   // List and Numbered List settings
   set list(
-    spacing: 1em,
+    spacing: 0.8em,
     indent: 1em,
   )
 
   set enum(
-    spacing: 1em,
+    spacing: 0.8em,
     indent: 1em,
     numbering: "1.a.",
-  )
-
-  // Definitions List settings
-  set terms(
-    separator: [#linebreak()],
-    hanging-indent: 3em,
-    spacing: 1.5em,
   )
 
   body

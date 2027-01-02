@@ -29,7 +29,7 @@
 
 #table-of-contents(
   target-label: <manual>,
-  title: "Executive Handbook",
+  title: "Executive Manual",
 )
 
 #table-of-contents(
@@ -43,13 +43,43 @@
 #section-cover-page(title: "Board Procedures")
 #set page(header: header-styler(name: "Board Procedures"))
 #show heading.where(level: 1): heading-styler(name: "Procedure")
+#counter(heading).update(0)
 
-#include "board-procedures/executive-handbook.typ"
+#include "board-procedures/executive-manual.typ"
 
 // Executive Handbook
 #section-cover-page(title: "Executive Handbook")
-
 #set page(header: header-styler(name: "Executive Handbook"))
+#show heading.where(level: 1): heading-styler(name: "Manual")
+#counter(heading).update(0)
 
-// President Subsection Heading Update
-#show heading.where(level: 1): heading-styler(name: "President")
+= President <manual>
+#include "executive-manual/volunteer-training.typ"
+#pagebreak()
+
+// = Vice President, Finance <manual>
+
+= Vice President, Spaces <manual>
+#include "executive-manual/lounge-hallway-bookings.typ"
+#include "executive-manual/bulletin-board-policy.typ"
+#pagebreak()
+
+= Vice President, Events <manual>
+#include "executive-manual/math-grad-committee.typ"
+#pagebreak()
+
+// = Vice President, Academic <manual>
+
+= Vice President, Communications <manual>
+#include "executive-manual/marketing-policy.typ"
+#include "executive-manual/electronic-communications.typ"
+#pagebreak()
+
+= Vice President, Resources <manual>
+#include "executive-manual/equipment-bookings.typ"
+#include "executive-manual/office-rentals.typ"
+#include "executive-manual/locker-distribution.typ"
+#pagebreak()
+
+= Vice President, Outreach <manual>
+#include "executive-manual/first-year-affairs-committee.typ"
