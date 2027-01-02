@@ -39,16 +39,17 @@
 
 #pagebreak()
 
+// Board Procedures
+#section-cover-page(title: "Board Procedures")
+#set page(header: header-styler(name: "Board Procedures"))
+#show heading.where(level: 1): heading-styler(name: "Procedure")
 
+#include "board-procedures/executive-handbook.typ"
 
-// Executive Handbook Section
+// Executive Handbook
 #section-cover-page(title: "Executive Handbook")
 
-#set page(
-  header: header-styler(
-    name: "Executive Handbook",
-  ),
-)
+#set page(header: header-styler(name: "Executive Handbook"))
 
 // President Subsection Heading Update
 #show heading.where(level: 1): heading-styler(name: "President")

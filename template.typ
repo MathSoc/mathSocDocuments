@@ -44,7 +44,7 @@
     paper: "us-letter",
     margin: 1in,
 
-    header: header-style(header: header, authors: authors),
+    header: header-styler(name: header, authors: authors),
 
     // Footer holds the page numbers
     footer: context {
